@@ -12,6 +12,15 @@ use Symfony\Component\DomCrawler\Crawler;
 
 class QotdControllerTest extends WebTestCase
 {
+    public function testAnonymousIsRedirectedToGoogle(): void
+    {
+        $client = self::createClient();
+
+        $client->request('GET', '/');
+
+        self::assertResponseRedirects('/connect/google');
+    }
+
     public function testIndex(): void
     {
         $client = self::createClientAndLogin();

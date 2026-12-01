@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 ux_router:
     # The directory where the JavaScript routes are dumped
     # If you change it, also change the import in assets/router.js

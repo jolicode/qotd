@@ -9,3 +9,25 @@
 
 controllers:
     resource: routing.controllers
+
+keyboard_shortcuts:
+    path: /keyboard-shortcuts
+    template: keyboard_shortcuts/index.html.twig
+    options: { expose: true }
+
+my_top:
+    path: /my-top
+    methods: [GET]
+    template: my_top/index.html.twig
+    options: { expose: true }
+
+qotd_search:
+    path: /search
+    methods: [GET]
+    template: qotd/search.html.twig
+    options: { expose: true }
+
+stats:
+    path: /stats
+    template: stats/index.html.twig
+    options: { expose: true }
