@@ -16,10 +16,9 @@ use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
-use Symfony\Component\Security\Http\EntryPoint\AuthenticationEntryPointInterface;
 use Symfony\Component\Security\Http\SecurityRequestAttributes;
 
-class GoogleAuthenticator extends OAuth2Authenticator implements AuthenticationEntryPointInterface
+class GoogleAuthenticator extends OAuth2Authenticator
 {
     /** @param string[] $allowedDomains */
     public function __construct(
@@ -73,11 +72,6 @@ class GoogleAuthenticator extends OAuth2Authenticator implements AuthenticationE
             $request->getSession()->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, $exception);
         }
 
-        return $this->start($request, $exception);
-    }
-
-    public function start(Request $request, ?AuthenticationException $authException = null): Response
-    {
         return new RedirectResponse($this->urlGenerator->generate('connect_google'));
     }
 }

@@ -6,6 +6,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
+use Symfony\Component\HttpKernel\EventListener\RouterListener;
 
 final readonly class SignatureListener
 {
@@ -15,7 +16,7 @@ final readonly class SignatureListener
     ) {
     }
 
-    #[AsEventListener(priority: 32 - 1)]
+    #[AsEventListener(after: RouterListener::class)]
     public function verifySignature(RequestEvent $event): void
     {
         if (!$this->signinSecret) {

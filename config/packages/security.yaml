@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 security:
     providers:
         oauth:
@@ -5,7 +6,7 @@ security:
 
     firewalls:
         dev:
-            pattern: ^/(_profiler|_ux|_wdt|assets|build)/
+            pattern: ^/(_profiler(/|$)|(_ux|_wdt|assets|build)/)
             security: false
         api:
             pattern: ^/api
@@ -17,6 +18,7 @@ security:
             pattern: ^/connect/google$
             security: false
         main:
+            entry_point_path: connect_google
             custom_authenticators:
                 # Replaced by App\Security\YoloAuthenticator in the "dev" environment
                 - App\Security\GoogleAuthenticator

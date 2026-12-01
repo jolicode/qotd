@@ -79,12 +79,6 @@ class QotdController extends AbstractController
         ];
     }
 
-    #[Route('/search', name: 'qotd_search', methods: ['GET'], options: ['expose' => true])]
-    #[Template('qotd/search.html.twig')]
-    public function search(): void
-    {
-    }
-
     #[Route('/qotd/{id}/edit', name: 'qotd_show_edit', methods: ['GET'], options: ['expose' => true])]
     #[Template('qotd/edit.html.twig')]
     public function edit(#[MapEntity()] Qotd $qotd): void

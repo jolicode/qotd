@@ -59,7 +59,7 @@ class MyTopControllerTest extends WebTestCase
         try {
             $client->request('POST', "/my-top/{$second->id}/position", ['position' => 1, '_token' => 'invalid']);
 
-            self::assertResponseRedirects();
+            self::assertResponseStatusCodeSame(403);
             $em->clear();
             self::assertSame([$first->id, $second->id], $em->find(MyTop::class, 'test-user')?->getQotdIds());
         } finally {

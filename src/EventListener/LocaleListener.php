@@ -5,6 +5,7 @@ namespace App\EventListener;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
+use Symfony\Component\HttpKernel\EventListener\LocaleListener as HttpKernelLocaleListener;
 
 /**
  * The locale chosen by the user wins over the one of the browser.
@@ -22,8 +23,7 @@ final readonly class LocaleListener
     ) {
     }
 
-    // Before the LocaleListener of the framework, which reads "_locale"
-    #[AsEventListener(priority: 20)]
+    #[AsEventListener(before: HttpKernelLocaleListener::class . '::onKernelRequest')]
     public function setLocale(RequestEvent $event): void
     {
         $request = $event->getRequest();
