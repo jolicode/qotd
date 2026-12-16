@@ -375,7 +375,16 @@
         ]
     },
     "symfony/ux-inspector": {
-        "version": "v3.6.0"
+        "version": "3.9",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "3.7",
+            "ref": "e05b4dea1f8d05cee2cdab98b4346c849f12227e"
+        },
+        "files": [
+            "config/routes/ux_inspector.yaml"
+        ]
     },
     "symfony/ux-ipx-image": {
         "version": "3.7",
