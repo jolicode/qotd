@@ -53,7 +53,7 @@
         },
         "files": [
             "config/packages/doctrine_migrations.yaml",
-            "src/Migrations/.gitignore"
+            "migrations/.gitignore"
         ]
     },
     "knpuniversity/oauth2-client-bundle": {
@@ -168,8 +168,6 @@
         },
         "files": [
             ".editorconfig",
-            ".symfony.local.yaml",
-            "AGENTS.md",
             "config/packages/cache.yaml",
             "config/packages/framework.yaml",
             "config/preload.php",
