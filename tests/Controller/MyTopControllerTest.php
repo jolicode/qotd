@@ -7,6 +7,7 @@ use App\Entity\Qotd;
 use App\Repository\QotdRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use KnpU\OAuth2ClientBundle\Security\User\OAuthUser;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -89,9 +90,7 @@ class MyTopControllerTest extends WebTestCase
         }
     }
 
-    /**
-     * @dataProvider provideMoveRefusesAnInvalidPositionCases
-     */
+    #[DataProvider('provideMoveRefusesAnInvalidPositionCases')]
     public function testMoveRefusesAnInvalidPosition(string $position): void
     {
         $client = self::createClientAndLogin();

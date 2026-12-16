@@ -80,6 +80,20 @@
             "config/packages/nyholm_psr7.yaml"
         ]
     },
+    "phpunit/phpunit": {
+        "version": "13.5",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "11.1",
+            "ref": "ca0bc067abfb40a8de1b2561b96cbfc2b833c314"
+        },
+        "files": [
+            ".env.test",
+            "phpunit.dist.xml",
+            "tests/bootstrap.php"
+        ]
+    },
     "symfony/asset-mapper": {
         "version": "8.2",
         "recipe": {
@@ -231,16 +245,6 @@
         "files": [
             "config/packages/notifier.yaml"
         ]
-    },
-    "symfony/phpunit-bridge": {
-        "version": "8.2",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "8.2",
-            "ref": "b102b2bf0918131e99e6a7b427d843f7e6c3316c"
-        },
-        "files": []
     },
     "symfony/property-info": {
         "version": "8.2",

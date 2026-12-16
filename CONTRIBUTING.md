@@ -49,8 +49,8 @@ Run the tests using the following script:
 
 ```shell
 # Only for the first time
-symfony run bin/db --env=test
-symfony php bin/phpunit
+castor fixtures --env=test
+castor --context=test qa:phpunit
 ```
 
 ## Standard code
