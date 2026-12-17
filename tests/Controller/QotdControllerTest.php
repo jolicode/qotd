@@ -6,6 +6,7 @@ use App\Repository\QotdRepository;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use KnpU\OAuth2ClientBundle\Security\User\OAuthUser;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\DomCrawler\Crawler;
@@ -175,9 +176,7 @@ class QotdControllerTest extends WebTestCase
         self::assertSame(0, (int) $crawler->filter('[data-test=quote-vote]')->text());
     }
 
-    /**
-     * @dataProvider provideMenuHighlightsTheGroupOfTheCurrentPageCases
-     */
+    #[DataProvider('provideMenuHighlightsTheGroupOfTheCurrentPageCases')]
     public function testMenuHighlightsTheGroupOfTheCurrentPage(string $url, string $group): void
     {
         $client = self::createClientAndLogin();

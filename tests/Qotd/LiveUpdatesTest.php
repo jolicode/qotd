@@ -27,7 +27,7 @@ class LiveUpdatesTest extends TestCase
     public function testPublishesThroughTheBus(): void
     {
         $messages = [];
-        $bus = $this->createMock(MessageBusInterface::class);
+        $bus = self::createStub(MessageBusInterface::class);
         $bus->method('dispatch')->willReturnCallback(static function (object $message) use (&$messages): Envelope {
             $messages[] = $message;
 

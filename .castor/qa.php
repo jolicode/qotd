@@ -49,19 +49,21 @@ function update(): void
 #[AsTask(description: 'Runs PHPUnit', aliases: ['phpunit'])]
 function phpunit(#[AsRawTokens] array $rawTokens = []): int
 {
-    if (!is_file(variable('root_dir') . '/bin/phpunit')) {
+    if (!is_file(variable('root_dir') . '/vendor/bin/phpunit')) {
         return 0;
     }
 
     io()->section('Running PHPUnit...');
 
-    return docker_exit_code(['bin/phpunit', ...$rawTokens]);
+    return docker_exit_code(['vendor/bin/phpunit', ...$rawTokens]);
 }
 
 #[AsTask(description: 'Runs PHPStan', aliases: ['phpstan'])]
 function phpstan(
     #[AsOption(description: 'Generate baseline file', shortcut: 'b')]
     bool $baseline = false,
+    #[AsOption(description: 'Fix auto-fixable errors (experimental)', shortcut: 'f')]
+    bool $fix = false,
 ): int {
     if (!is_dir(variable('root_dir') . '/tools/phpstan/vendor')) {
         install();
@@ -76,6 +78,9 @@ function phpstan(
     $command = ['phpstan', 'analyse', '--memory-limit=-1', '-v'];
     if ($baseline) {
         $command = [...$command, '--generate-baseline', '--allow-empty-baseline'];
+    }
+    if ($fix) {
+        $command[] = '--fix';
     }
 
     return docker_exit_code($command, workDir: '/var/www');

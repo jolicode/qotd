@@ -3,14 +3,13 @@
 namespace App\Tests\Slack\Blockkit;
 
 use App\Slack\BlockKit\MessageRenderer;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Finder\Finder;
 
 class MessageRendererTest extends KernelTestCase
 {
-    /**
-     * @dataProvider provideCases
-     */
+    #[DataProvider('provideCases')]
     public function test(string $basename): void
     {
         self::bootKernel(['debug' => false]);

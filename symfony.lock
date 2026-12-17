@@ -53,7 +53,7 @@
         },
         "files": [
             "config/packages/doctrine_migrations.yaml",
-            "src/Migrations/.gitignore"
+            "migrations/.gitignore"
         ]
     },
     "knpuniversity/oauth2-client-bundle": {
@@ -78,6 +78,20 @@
         },
         "files": [
             "config/packages/nyholm_psr7.yaml"
+        ]
+    },
+    "phpunit/phpunit": {
+        "version": "13.5",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "11.1",
+            "ref": "ca0bc067abfb40a8de1b2561b96cbfc2b833c314"
+        },
+        "files": [
+            ".env.test",
+            "phpunit.dist.xml",
+            "tests/bootstrap.php"
         ]
     },
     "symfony/asset-mapper": {
@@ -154,8 +168,6 @@
         },
         "files": [
             ".editorconfig",
-            ".symfony.local.yaml",
-            "AGENTS.md",
             "config/packages/cache.yaml",
             "config/packages/framework.yaml",
             "config/preload.php",
@@ -231,16 +243,6 @@
         "files": [
             "config/packages/notifier.yaml"
         ]
-    },
-    "symfony/phpunit-bridge": {
-        "version": "8.2",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "8.2",
-            "ref": "b102b2bf0918131e99e6a7b427d843f7e6c3316c"
-        },
-        "files": []
     },
     "symfony/property-info": {
         "version": "8.2",
@@ -375,7 +377,16 @@
         ]
     },
     "symfony/ux-inspector": {
-        "version": "v3.6.0"
+        "version": "3.9",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "3.7",
+            "ref": "e05b4dea1f8d05cee2cdab98b4346c849f12227e"
+        },
+        "files": [
+            "config/routes/ux_inspector.yaml"
+        ]
     },
     "symfony/ux-ipx-image": {
         "version": "3.7",
